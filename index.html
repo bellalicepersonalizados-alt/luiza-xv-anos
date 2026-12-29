@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luiza XV Anos • Lista de Presentes PIX</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Biblioteca QRCode.js para geração real do QR Code PIX -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <!-- Canvas Confetti para efeito festivo ao confirmar presente -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <!-- Tipografia elegante celestial -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Cinzel', 'serif'],
+            serifElegant: ['Cormorant Garamond', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            celestial: {
+              950: '#040b1a',
+              900: '#07122b',
+              800: '#0b1b3d',
+              700: '#132a5c',
+              silver: '#e2e8f0',
+              gold: '#fbbf24',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background: radial-gradient(ellipse at top, #0b1b3d 0%, #061026 50%, #040b1a 100%);
+      color: #f8fafc;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Efeito metálico prateado inspirado no banner */
+    .silver-text {
+      background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 45%, #ffffff 60%, #94a3b8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .celestial-card {
+      background: linear-gradient(165deg, rgba(19, 42, 92, 0.45) 0%, rgba(7, 18, 43, 0.78) 100%);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(226, 232, 240, 0.16);
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .celestial-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(251, 191, 36, 0.45);
+      box-shadow: 0 18px 36px -12px rgba(11, 27, 61, 0.9), 0 0 20px rgba(251, 191, 36, 0.15);
+    }
+
+    .btn-celestial {
+      background: linear-gradient(135deg, #f8fafc 0%, #cbd5e1 100%);
+      color: #040b1a;
+      box-shadow: 0 4px 15px rgba(255, 255, 255, 0.18);
+      transition: all 0.25s ease;
+    }
+
+    .btn-celestial:hover {
+      background: linear-gradient(135deg, #ffffff 0%, #fde68a 100%);
+      box-shadow: 0 6px 22px rgba(251, 191, 36, 0.35);
+      transform: scale(1.02);
+    }
+
+    /* Nuvens sutis decorativas */
+    .nebula-glow {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(95px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Estilização do container do QR Code */
+    #qrcode img, #qrcode canvas {
+      margin: 0 auto;
+      border-radius: 12px;
+      display: block;
+    }
+
+    /* Barra de rolagem personalizada */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #040b1a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e3a8a;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased relative pb-28">
+
+  <!-- Canvas de estrelas cintilantes no fundo -->
+  <canvas id="starfield" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+  <!-- Nebulosas / Nuvens noturnas sutis -->
+  <div class="nebula-glow w-96 h-96 bg-blue-600/15 -top-20 -left-20"></div>
+  <div class="nebula-glow w-[30rem] h-[30rem] bg-indigo-500/15 top-1/3 -right-24"></div>
+  <div class="nebula-glow w-80 h-80 bg-amber-400/10 bottom-10 left-1/4"></div>
+
+  <!-- Conteúdo Principal -->
+  <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10">
+
+    <!-- CABEÇALHO COM BANNER EM DESTAQUE (EXIBIDO UMA ÚNICA VEZ) -->
+    <header class="text-center mb-10 sm:mb-12">
+      <div class="relative mx-auto max-w-4xl rounded-2xl sm:rounded-3xl overflow-hidden border border-slate-300/25 shadow-[0_20px_50px_rgba(0,0,0,0.75)] bg-celestial-900">
+        <img
+          src="Banner celestial de Luiza XV Anos.png"
+          alt="Banner celestial de Luiza XV Anos"
+          class="w-full h-auto object-contain block mx-auto"
+          onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'py-14 px-6 bg-gradient-to-b from-celestial-800 to-celestial-950\'><p class=\'text-amber-300 text-sm tracking-widest uppercase mb-2\'>✦ Uma Noite Estrelada ✦</p><h1 class=\'font-display text-4xl sm:text-6xl font-bold silver-text\'>Luiza XV Anos</h1></div>';"
+        />
+      </div>
+
+      <!-- Mensagem acolhedora e divertida -->
+      <div class="max-w-2xl mx-auto mt-7 sm:mt-9 px-2">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-amber-300/30 text-amber-200 text-xs sm:text-sm font-medium mb-4">
+          <span>🌙</span>
+          <span>Operação 15 Anos da Luiza</span>
+          <span>✨</span>
+        </div>
+        <h1 class="font-display text-2xl sm:text-4xl font-bold silver-text tracking-wide mb-3">
+          Lista de Presentes Virtuais
+        </h1>
+        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+          Sua presença já ilumina essa noite mágica! Mas se quiser me mimar com um presente divertido, escolha uma das opções abaixo. O valor cai direto no meu <strong class="text-white font-semibold">PIX</strong> para realizar meus sonhos (e patrocinar minhas fofocas e comprinhas)! 💫
+        </p>
+      </div>
+    </header>
+
+    <!-- BARRA DE FILTROS, BUSCA E VALOR LIVRE -->
+    <section aria-label="Filtros e busca" class="mb-8">
+      <div class="celestial-card rounded-2xl p-4 sm:p-5">
+        <div class="flex flex-col lg:flex-row gap-4 items-stretch lg:items-center justify-between">
+          
+          <!-- Campo de Busca Rápida -->
+          <div class="relative flex-1">
+            <span class="absolute inset-y-0 left-3.5 flex items-center text-slate-400 pointer-events-none">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"/>
+              </svg>
+            </span>
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="Buscar presente (ex: Disney, spa, chocolate, açaí...)"
+              class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-celestial-950/70 border border-slate-400/25 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-300/60 transition"
+            />
+          </div>
+
+          <!-- Botões de Filtro por Faixa de Valor -->
+          <div class="flex flex-wrap gap-2 justify-center sm:justify-start" id="filterButtons">
+            <button data-filter="all" class="filter-btn active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-celestial-950 shadow transition">
+              Todos (21)
+            </button>
+            <button data-filter="upTo100" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white/10 text-slate-200 hover:bg-white/20 border border-white/10 transition">
+              Até R$ 100
+            </button>
+            <button data-filter="mid" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white/10 text-slate-200 hover:bg-white/20 border border-white/10 transition">
+              R$ 120 a R$ 250
+            </button>
+            <button data-filter="above300" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white/10 text-slate-200 hover:bg-white/20 border border-white/10 transition">
+              Acima de R$ 300
+            </button>
+          </div>
+
+          <!-- Botão Valor Livre -->
+          <button
+            onclick="openCustomAmountModal()"
+            class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-amber-300/20 to-amber-500/20 hover:from-amber-300/30 hover:to-amber-500/30 text-amber-200 border border-amber-300/40 flex items-center justify-center gap-2 transition shrink-0"
+          >
+            <span>✨</span>
+            <span>Valor Livre</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- GRADE DO CATÁLOGO DE PRESENTES -->
+    <main>
+      <div id="giftsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+        <!-- Cards renderizados via JavaScript -->
+      </div>
+
+      <!-- Mensagem quando nenhum presente corresponde à busca -->
+      <div id="emptyState" class="hidden text-center py-16 celestial-card rounded-2xl">
+        <p class="text-4xl mb-3">🔭</p>
+        <h3 class="font-display text-xl text-white mb-1">Nenhum presente encontrado nas estrelas</h3>
+        <p class="text-slate-400 text-sm mb-4">Tente buscar por outro termo ou escolha a opção de Valor Livre.</p>
+        <button onclick="resetFilters()" class="px-5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-sm font-medium transition">
+          Mostrar todos os presentes
+        </button>
+      </div>
+    </main>
+
+  </div>
+
+  <!-- RODAPÉ FIXO DISCRETO COM DADOS PIX DA LUIZA -->
+  <footer class="fixed bottom-0 inset-x-0 z-30 bg-celestial-950/90 backdrop-blur-md border-t border-slate-300/15 shadow-[0_-8px_25px_rgba(0,0,0,0.6)]">
+    <div class="max-w-6xl mx-auto px-4 py-2.5 sm:py-3 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm">
+      <div class="flex flex-wrap items-center justify-center sm:justify-start gap-x-3 gap-y-1 text-slate-300">
+        <span class="inline-flex items-center gap-1.5 font-semibold text-purple-300">
+          <span class="w-2 h-2 rounded-full bg-purple-400 animate-pulse"></span>
+          PIX Nubank
+        </span>
+        <span class="text-slate-500 hidden sm:inline">•</span>
+        <span>Titular: <strong class="text-white">Luiza Ferreira</strong></span>
+        <span class="text-slate-500 hidden sm:inline">•</span>
+        <span>Chave: <code id="footerPixKey" class="text-amber-200 font-mono bg-white/5 px-2 py-0.5 rounded">55512702890</code></span>
+      </div>
+      <button
+        onclick="copyText('55512702890', this)"
+        class="px-3.5 py-1.5 rounded-lg bg-purple-600/30 hover:bg-purple-600/50 border border-purple-400/40 text-purple-100 font-medium text-xs flex items-center gap-1.5 transition shrink-0"
+      >
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+        </svg>
+        <span>Copiar Chave PIX</span>
+      </button>
+    </div>
+  </footer>
+
+  <!-- MODAL DE PAGAMENTO PIX E MENSAGEM -->
+  <div id="pixModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm overflow-y-auto">
+    <div class="relative w-full max-w-lg rounded-3xl bg-gradient-to-b from-celestial-800 to-celestial-950 border border-slate-300/25 shadow-[0_25px_60px_rgba(0,0,0,0.9)] overflow-hidden my-auto">
+      
+      <!-- Topo do Modal -->
+      <div class="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-white/5">
+        <div class="flex items-center gap-2">
+          <span class="text-lg">✨</span>
+          <h2 class="font-display text-base sm:text-lg font-bold text-white tracking-wide">Presentear via PIX</h2>
+        </div>
+        <button onclick="closeModal()" aria-label="Fechar janela" class="p-2 rounded-full text-slate-300 hover:text-white hover:bg-white/10 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Corpo do Modal -->
+      <div class="p-5 sm:p-6 space-y-5 max-h-[82vh] overflow-y-auto">
+        
+        <!-- Resumo do Presente Selecionado -->
+        <div class="flex items-center gap-4 p-4 rounded-2xl bg-celestial-950/75 border border-amber-300/25">
+          <div id="modalEmoji" class="text-4xl sm:text-5xl shrink-0 select-none">🎁</div>
+          <div class="flex-1 min-w-0">
+            <p id="modalTitle" class="text-sm sm:text-base font-semibold text-white leading-snug"></p>
+            <div id="modalPriceDisplay" class="mt-1 text-xl sm:text-2xl font-bold text-amber-300"></div>
+            <!-- Input editável apenas quando for Valor Livre -->
+            <div id="customAmountWrapper" class="hidden mt-2">
+              <label for="customAmountInput" class="block text-xs text-slate-300 mb-1">Digite o valor desejado (R$):</label>
+              <input
+                type="number"
+                id="customAmountInput"
+                min="1"
+                step="0.01"
+                value="100"
+                oninput="handleCustomAmountChange(this.value)"
+                class="w-full px-3 py-2 rounded-xl bg-celestial-900 border border-amber-300/40 text-white font-bold text-lg focus:outline-none focus:border-amber-300"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- QR Code PIX Dinâmico -->
+        <div class="text-center bg-white/5 rounded-2xl p-4 border border-white/10">
+          <p class="text-xs uppercase tracking-wider text-amber-200 font-semibold mb-3">
+            Escaneie o QR Code no app do seu banco
+          </p>
+          <div class="inline-block p-3 bg-white rounded-2xl shadow-lg">
+            <div id="qrcode"></div>
+          </div>
+          <p class="text-[11px] text-slate-400 mt-2.5">
+            PIX Oficial BR Code • Valor exato já preenchido automaticamente
+          </p>
+        </div>
+
+        <!-- Botões de Cópia PIX -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <button
+            id="copyPayloadBtn"
+            onclick="copyPixPayload(this)"
+            class="w-full py-3 px-4 rounded-xl btn-celestial font-bold text-xs sm:text-sm flex items-center justify-center gap-2"
+          >
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2"/>
+            </svg>
+            <span>Copiar PIX Copia e Cola</span>
+          </button>
+
+          <button
+            onclick="copyText('55512702890', this)"
+            class="w-full py-3 px-4 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition"
+          >
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/>
+            </svg>
+            <span>Copiar Chave (CPF)</span>
+          </button>
+        </div>
+
+        <!-- Dados Bancários Claros -->
+        <div class="rounded-2xl bg-purple-950/35 border border-purple-400/25 p-3.5 text-xs sm:text-sm space-y-1.5">
+          <div class="flex justify-between">
+            <span class="text-slate-400">Chave PIX:</span>
+            <span class="font-mono font-semibold text-white">55512702890</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-400">Titular:</span>
+            <span class="font-semibold text-white">Luiza Ferreira</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-400">Banco:</span>
+            <span class="font-semibold text-purple-300">Nubank</span>
+          </div>
+        </div>
+
+        <!-- Campo Opcional de Nome e Recado para a Luiza -->
+        <div class="space-y-3 pt-1 border-t border-white/10">
+          <p class="text-xs font-semibold text-slate-300 uppercase tracking-wider">
+            Deixe um recadinho de carinho (Opcional)
+          </p>
+          <input
+            type="text"
+            id="guestName"
+            placeholder="Seu nome (ex: Tia Carla e Família)"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-celestial-950/80 border border-slate-400/25 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-300/60"
+          />
+          <textarea
+            id="guestMessage"
+            rows="2"
+            placeholder="Escreva uma mensagem especial para os 15 anos da Luiza..."
+            class="w-full px-3.5 py-2.5 rounded-xl bg-celestial-950/80 border border-slate-400/25 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-300/60 resize-none"
+          ></textarea>
+        </div>
+
+        <!-- Botões de Confirmação / WhatsApp -->
+        <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+          <button
+            onclick="confirmGiftCelebration()"
+            class="flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white font-bold text-xs sm:text-sm shadow-lg transition flex items-center justify-center gap-2"
+          >
+            <span>🎉</span>
+            <span>Já fiz o PIX! Confirmar Presente</span>
+          </button>
+
+          <button
+            onclick="sendWhatsAppGreeting()"
+            class="py-3 px-4 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-slate-100 font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-2"
+            title="Compartilhar recado no WhatsApp"
+          >
+            <span>💬</span>
+            <span>Enviar Recado</span>
+          </button>
+        </div>
+
+        <!-- Mensagem de agradecimento pós-confirmação -->
+        <div id="confirmationBanner" class="hidden p-4 rounded-2xl bg-emerald-500/20 border border-emerald-400/40 text-center space-y-1">
+          <p class="text-base font-bold text-emerald-200">✨ Presente registrado com sucesso! ✨</p>
+          <p id="confirmationSubtext" class="text-xs text-emerald-100/90"></p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Flutuante de Notificação -->
+  <div id="toast" class="fixed top-5 right-5 z-50 transform translate-x-full opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="px-4 py-3 rounded-2xl bg-celestial-800 border border-amber-300/50 shadow-2xl text-white text-sm font-medium flex items-center gap-2.5">
+      <span class="text-amber-300">✦</span>
+      <span id="toastMessage">Copiado!</span>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. CATÁLOGO COMPLETO COM TODOS OS 21 PRESENTES EXATAMENTE COMO SOLICITADO
+    // =========================================================================
+    const GIFTS = [
+      { id: 1,  title: "Uma parcela da tão sonhada viagem para a Disney", emoji: "🏰", price: 500.00 },
+      { id: 2,  title: "Um dia de spa com as amigas", emoji: "💆🏻‍♀️", price: 250.00 },
+      { id: 3,  title: "Estoque de chocolate para sobreviver à TPM", emoji: "🍫", price: 80.00 },
+      { id: 4,  title: "Um dia de princesa no salão de beleza", emoji: "👑", price: 200.00 },
+      { id: 5,  title: "Ajuda para renovar o guarda-roupa, porque ela nunca tem roupa", emoji: "👗", price: 180.00 },
+      { id: 6,  title: "Um dia de aventuras no parque de diversões", emoji: "🎢", price: 300.00 },
+      { id: 7,  title: "Vale cinema com direito a pipoca e fofocas", emoji: "🍿", price: 100.00 },
+      { id: 8,  title: "Uma parcela do próximo iPhone, porque sonhar é de graça", emoji: "📱", price: 350.00 },
+      { id: 9,  title: "Kit de maquiagem para produzir 500 selfies", emoji: "💄", price: 150.00 },
+      { id: 10, title: "Um rodízio japonês com as amigas", emoji: "🍣", price: 120.00 },
+      { id: 11, title: "Contribuição para um cruzeiro dos sonhos", emoji: "🚢", price: 400.00 },
+      { id: 12, title: "Vale Starbucks para colocar as fofocas em dia", emoji: "☕", price: 60.00 },
+      { id: 13, title: "Um perfume para deixar sua marca por onde passar", emoji: "🌸", price: 220.00 },
+      { id: 14, title: "Um dia de compras sem ouvir a mãe reclamar", emoji: "🛍️", price: 300.00 },
+      { id: 15, title: "Fundo de emergência para os dramas da adolescência", emoji: "😂", price: 50.00 },
+      { id: 16, title: "Uma contribuição para conhecer o mundo e colecionar memórias", emoji: "✈️", price: 600.00 },
+      { id: 17, title: "Vale açaí com as amigas para uma sessão de fofocas", emoji: "🍧", price: 100.00 },
+      { id: 18, title: "Patrocínio para as comprinhas na Shein, porque o carrinho está lotado", emoji: "🛍️", price: 100.00 },
+      { id: 19, title: "Vale hambúrguer e batata frita, porque dieta começa na segunda", emoji: "🍔", price: 100.00 },
+      { id: 20, title: "Auxílio adolescente para sair sem precisar pedir dinheiro aos pais", emoji: "😂", price: 100.00 },
+      { id: 21, title: "Ajuda pra pagar o acampamento da igreja", emoji: "⛺", price: 300.00 }
+    ];
+
+    // Dados oficiais da recebedora PIX
+    const PIX_CONFIG = {
+      key: "55512702890",
+      merchantName: "Luiza Ferreira",
+      merchantCity: "SANTOS",
+      txid: "LUIZAXVANOS"
+    };
+
+    let currentFilter = "all";
+    let searchQuery = "";
+    let selectedGift = null;
+    let currentPixPayload = "";
+    let giftedIds = new Set();
+
+    // Formata moeda BRL
+    function formatBRL(value) {
+      return value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    }
+
+    // =========================================================================
+    // 2. GERADOR OFICIAL DE PAYLOAD PIX EMV BR CODE (COM CRC16-CCITT)
+    // =========================================================================
+    function formatTLV(id, value) {
+      const len = String(value.length).padStart(2, "0");
+      return `${id}${len}${value}`;
+    }
+
+    function computeCRC16(payload) {
+      let crc = 0xFFFF;
+      for (let i = 0; i < payload.length; i++) {
+        crc ^= payload.charCodeAt(i) << 8;
+        for (let j = 0; j < 8; j++) {
+          if ((crc & 0x8000) !== 0) {
+            crc = ((crc << 1) ^ 0x1021) & 0xFFFF;
+          } else {
+            crc = (crc << 1) & 0xFFFF;
+          }
+        }
+      }
+      return crc.toString(16).toUpperCase().padStart(4, "0");
+    }
+
+    function sanitizePixText(str, maxLen) {
+      return str
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-zA-Z0-9 ]/g, "")
+        .trim()
+        .substring(0, maxLen);
+    }
+
+    function generatePixPayload(amount) {
+      const gui = formatTLV("00", "br.gov.bcb.pix");
+      const key = formatTLV("01", PIX_CONFIG.key);
+      const merchantAccountInfo = formatTLV("26", gui + key);
+
+      const merchantCategoryCode = formatTLV("52", "0000");
+      const transactionCurrency = formatTLV("53", "986"); // BRL
+      const numericAmount = parseFloat(amount);
+      const transactionAmount = !isNaN(numericAmount) && numericAmount > 0
+        ? formatTLV("54", numericAmount.toFixed(2))
+        : "";
+
+      const countryCode = formatTLV("58", "BR");
+      const merchantName = formatTLV("59", sanitizePixText(PIX_CONFIG.merchantName, 25));
+      const merchantCity = formatTLV("60", sanitizePixText(PIX_CONFIG.merchantCity, 15));
+
+      const txid = formatTLV("05", PIX_CONFIG.txid);
+      const additionalDataField = formatTLV("62", txid);
+
+      const payloadWithoutCRC =
+        formatTLV("00", "01") +
+        merchantAccountInfo +
+        merchantCategoryCode +
+        transactionCurrency +
+        transactionAmount +
+        countryCode +
+        merchantName +
+        merchantCity +
+        additionalDataField +
+        "6304";
+
+      const crc = computeCRC16(payloadWithoutCRC);
+      return payloadWithoutCRC + crc;
+    }
+
+    // =========================================================================
+    // 3. RENDERIZAÇÃO DOS CARDS E FILTROS
+    // =========================================================================
+    function renderGifts() {
+      const grid = document.getElementById("giftsGrid");
+      const emptyState = document.getElementById("emptyState");
+
+      const filtered = GIFTS.filter((gift) => {
+        // Filtro por faixa de valor
+        if (currentFilter === "upTo100" && gift.price > 100) return false;
+        if (currentFilter === "mid" && (gift.price < 120 || gift.price > 250)) return false;
+        if (currentFilter === "above300" && gift.price < 300) return false;
+
+        // Filtro por texto de busca
+        if (searchQuery) {
+          const normalizedTitle = gift.title.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+          const normalizedQuery = searchQuery.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+          return normalizedTitle.includes(normalizedQuery);
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = "";
+        emptyState.classList.remove("hidden");
+        return;
+      }
+
+      emptyState.classList.add("hidden");
+      grid.innerHTML = filtered.map((gift) => {
+        const isGifted = giftedIds.has(gift.id);
+        return `
+          <article class="celestial-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between relative group">
+            ${isGifted ? `
+              <span class="absolute top-3.5 right-3.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/25 text-emerald-200 border border-emerald-400/40">
+                ✓ Presenteado
+              </span>
+            ` : ""}
+            
+            <div>
+              <div class="w-14 h-14 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center text-3xl mb-4 shadow-inner group-hover:scale-110 transition-transform duration-300">
+                ${gift.emoji}
+              </div>
+              <h3 class="text-base sm:text-lg font-semibold text-white leading-snug mb-3">
+                ${gift.title}
+              </h3>
+            </div>
+
+            <div class="pt-4 mt-2 border-t border-white/10 flex items-center justify-between gap-3">
+              <div>
+                <span class="block text-[11px] uppercase tracking-wider text-slate-400">Valor do mimo</span>
+                <span class="text-xl sm:text-2xl font-bold text-amber-300">${formatBRL(gift.price)}</span>
+              </div>
+              <button
+                onclick="openGiftModal(${gift.id})"
+                class="btn-celestial px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm flex items-center gap-1.5 shrink-0"
+              >
+                <span>Presentear</span>
+                <span>✦</span>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    // Eventos de filtro e busca
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach((b) => {
+          b.classList.remove("active", "bg-white", "text-celestial-950", "font-semibold", "shadow");
+          b.classList.add("bg-white/10", "text-slate-200", "font-medium");
+        });
+        btn.classList.add("active", "bg-white", "text-celestial-950", "font-semibold", "shadow");
+        btn.classList.remove("bg-white/10", "text-slate-200", "font-medium");
+
+        currentFilter = btn.dataset.filter;
+        renderGifts();
+      });
+    });
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchQuery = e.target.value.trim();
+      renderGifts();
+    });
+
+    function resetFilters() {
+      currentFilter = "all";
+      searchQuery = "";
+      document.getElementById("searchInput").value = "";
+      document.querySelector('.filter-btn[data-filter="all"]').click();
+    }
+
+    // =========================================================================
+    // 4. CONTROLE DO MODAL PIX E RENDERIZAÇÃO DO QR CODE
+    // =========================================================================
+    function renderQRCodeForAmount(amount) {
+      currentPixPayload = generatePixPayload(amount);
+      const qrContainer = document.getElementById("qrcode");
+      qrContainer.innerHTML = "";
+      new QRCode(qrContainer, {
+        text: currentPixPayload,
+        width: 185,
+        height: 185,
+        colorDark: "#040b1a",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.M
+      });
+    }
+
+    function openGiftModal(giftId) {
+      const gift = GIFTS.find((g) => g.id === giftId);
+      if (!gift) return;
+
+      selectedGift = { ...gift, isCustom: false };
+
+      document.getElementById("modalEmoji").textContent = gift.emoji;
+      document.getElementById("modalTitle").textContent = gift.title;
+      document.getElementById("modalPriceDisplay").textContent = formatBRL(gift.price);
+      document.getElementById("modalPriceDisplay").classList.remove("hidden");
+      document.getElementById("customAmountWrapper").classList.add("hidden");
+      document.getElementById("confirmationBanner").classList.add("hidden");
+
+      renderQRCodeForAmount(gift.price);
+      showModal();
+    }
+
+    function openCustomAmountModal() {
+      selectedGift = {
+        id: "custom",
+        title: "Presente em Valor Livre para a Luiza",
+        emoji: "🌟",
+        price: 100.00,
+        isCustom: true
+      };
+
+      document.getElementById("modalEmoji").textContent = selectedGift.emoji;
+      document.getElementById("modalTitle").textContent = selectedGift.title;
+      document.getElementById("modalPriceDisplay").classList.add("hidden");
+      document.getElementById("customAmountWrapper").classList.remove("hidden");
+      document.getElementById("customAmountInput").value = "100";
+      document.getElementById("confirmationBanner").classList.add("hidden");
+
+      renderQRCodeForAmount(100);
+      showModal();
+    }
+
+    function handleCustomAmountChange(val) {
+      const parsed = parseFloat(val);
+      const validAmount = !isNaN(parsed) && parsed > 0 ? parsed : 1;
+      selectedGift.price = validAmount;
+      renderQRCodeForAmount(validAmount);
+    }
+
+    function showModal() {
+      const modal = document.getElementById("pixModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+      const modal = document.getElementById("pixModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
+
+    // Fechar modal ao clicar fora
+    document.getElementById("pixModal").addEventListener("click", (e) => {
+      if (e.target.id === "pixModal") closeModal();
+    });
+
+    // =========================================================================
+    // 5. FUNÇÕES DE CÓPIA (COMPATÍVEL COM IFRAME), CONFIRMAÇÃO E WHATSAPP
+    // =========================================================================
+    function fallbackCopyTextToClipboard(text) {
+      const textArea = document.createElement("textarea");
+      textArea.value = text;
+      textArea.style.position = "fixed";
+      textArea.style.left = "-9999px";
+      document.body.appendChild(textArea);
+      textArea.focus();
+      textArea.select();
+      try {
+        document.execCommand("copy");
+      } catch (err) {
+        console.error("Erro ao copiar texto:", err);
+      }
+      document.body.removeChild(textArea);
+    }
+
+    function copyText(text, btnElement) {
+      fallbackCopyTextToClipboard(text);
+      showToast("Chave PIX (55512702890) copiada!");
+
+      if (btnElement) {
+        const originalHTML = btnElement.innerHTML;
+        btnElement.innerHTML = `<span>✓ Copiado!</span>`;
+        setTimeout(() => {
+          btnElement.innerHTML = originalHTML;
+        }, 2000);
+      }
+    }
+
+    function copyPixPayload(btnElement) {
+      if (!currentPixPayload) return;
+      fallbackCopyTextToClipboard(currentPixPayload);
+      showToast("Código PIX Copia e Cola copiado!");
+
+      if (btnElement) {
+        const originalHTML = btnElement.innerHTML;
+        btnElement.innerHTML = `<span>✓ PIX Copiado!</span>`;
+        setTimeout(() => {
+          btnElement.innerHTML = originalHTML;
+        }, 2200);
+      }
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toastMessage").textContent = message;
+      toast.classList.remove("translate-x-full", "opacity-0");
+      setTimeout(() => {
+        toast.classList.add("translate-x-full", "opacity-0");
+      }, 2800);
+    }
+
+    function confirmGiftCelebration() {
+      if (selectedGift && selectedGift.id !== "custom") {
+        giftedIds.add(selectedGift.id);
+        renderGifts();
+      }
+
+      const guestName = document.getElementById("guestName").value.trim();
+      const banner = document.getElementById("confirmationBanner");
+      const subtext = document.getElementById("confirmationSubtext");
+
+      subtext.textContent = guestName
+        ? `Muito obrigada pelo carinho, ${guestName}! A Luiza vai amar seu presente (${formatBRL(selectedGift.price)}).`
+        : `Muito obrigada pelo carinho! A Luiza vai amar seu presente (${formatBRL(selectedGift.price)}).`;
+
+      banner.classList.remove("hidden");
+
+      // Efeito festivo de estrelas e confetes
+      if (typeof confetti === "function") {
+        confetti({
+          particleCount: 85,
+          spread: 70,
+          origin: { y: 0.6 },
+          colors: ["#ffffff", "#fbbf24", "#93c5fd", "#c084fc"]
+        });
+      }
+    }
+
+    function sendWhatsAppGreeting() {
+      const guestName = document.getElementById("guestName").value.trim() || "Um convidado especial";
+      const guestMsg = document.getElementById("guestMessage").value.trim();
+      const giftTitle = selectedGift ? selectedGift.title : "Presente XV Anos";
+      const giftValue = selectedGift ? formatBRL(selectedGift.price) : "";
+
+      let text = `✨ *Luiza XV Anos* ✨\n\nOi Luiza! Acabei de escolher um presente na sua lista via PIX:\n🎁 *${giftTitle}* (${giftValue})\n👤 De: *${guestName}*`;
+      if (guestMsg) {
+        text += `\n💌 Recado: "${guestMsg}"`;
+      }
+
+      const url = `https://wa.me/?text=${encodeURIComponent(text)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    // =========================================================================
+    // 6. FUNDO CELESTIAL ANIMADO (ESTRELAS CINTILANTES EM CANVAS)
+    // =========================================================================
+    function initStarfield() {
+      const canvas = document.getElementById("starfield");
+      const ctx = canvas.getContext("2d");
+      let stars = [];
+
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        createStars();
+      }
+
+      function createStars() {
+        const count = Math.min(160, Math.floor((canvas.width * canvas.height) / 9000));
+        stars = Array.from({ length: count }, () => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          radius: Math.random() * 1.6 + 0.3,
+          alpha: Math.random(),
+          speed: (Math.random() * 0.015 + 0.004) * (Math.random() < 0.5 ? 1 : -1),
+          isGold: Math.random() > 0.82
+        }));
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (const s of stars) {
+          s.alpha += s.speed;
+          if (s.alpha >= 1 || s.alpha <= 0.15) s.speed *= -1;
+
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+          ctx.fillStyle = s.isGold
+            ? `rgba(253, 224, 71, ${s.alpha})`
+            : `rgba(241, 245, 249, ${s.alpha})`;
+          ctx.fill();
+        }
+        requestAnimationFrame(animate);
+      }
+
+      window.addEventListener("resize", resize);
+      resize();
+      animate();
+    }
+
+    // Inicialização ao carregar a página
+    window.addEventListener("DOMContentLoaded", () => {
+      renderGifts();
+      initStarfield();
+    });
+  </script>
+</body>
+</html>
